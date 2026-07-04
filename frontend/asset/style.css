@@ -1,0 +1,316 @@
+/* Palette de couleurs : Blue Marine & Soft Grey */
+:root {
+    --marine-blue: #1a2a6c;      
+    --ocean-blue: #2a4858;           
+    --light-grey: #f4f7f6;        
+    --border-color: #d1d9e6;         
+    --white: #ffffff;
+    --text-dark: #2c3e50;
+    --accent-blue: #005c97;           
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    display: flex;
+    height: 100vh;
+    background-color: var(--light-grey);
+    color: var(--text-dark);
+}
+
+/* Sidebar - Barre latérale en Blue Marine */
+.sidebar {
+    width: 260px;
+    background-color: var(--marine-blue);
+    color: var(--white);
+    padding: 30px 20px;
+    flex-shrink: 0;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar h2 {
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+    text-align: center;
+    letter-spacing: 1px;
+    color: #ecf0f1;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 15px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    padding: 14px 18px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: #bdc3c7;
+}
+
+/* État survolé et actif */
+.sidebar li:hover, .sidebar li.active {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    transform: translateX(5px);
+}
+
+/* Zone de Contenu Principal */
+.main-content {
+    flex-grow: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.main-content h1 {
+    font-size: 1.8rem;
+    color: var(--marine-blue);
+    margin-bottom: 35px;
+    font-weight: 600;
+}
+
+/* Cartes (Card style) */
+.card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 30px;
+    
+}
+
+h2 {
+    color: var(--ocean-blue);
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--marine-blue);
+    padding-left: 15px;
+}
+
+/* Style des Tableaux */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+table th {
+    text-align: left;
+    padding: 15px;
+    background-color: #f8f9fa;
+    color: var(--ocean-blue);
+    font-weight: 600;
+    border-bottom: 2px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+table td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+}
+
+/* Formulaires */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    outline: none;
+    background-color: #fff;
+    transition: border-color 0.3s;
+    font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--marine-blue);
+}
+
+.btn-cancel {
+    background-color: transparent;
+    color: var(--text-dark);
+    padding: 12px 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.btn-cancel:hover {
+    background-color: #f0f0f0;
+}
+
+.message {
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+.message-success {
+    color: #27ae60;
+}
+
+.message-error {
+    color: #e74c3c;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.pagination button {
+    background-color: var(--marine-blue);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.pagination button:disabled {
+    background-color: var(--border-color);
+    cursor: not-allowed;
+}
+
+/* Buttons */
+.btn {
+    background-color: var(--marine-blue);
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--accent-blue);
+}
+
+.btn-add {
+    background-color: #27ae60; 
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-delete {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+}
+
+.btn-edit {
+    background-color: var(--ocean-blue);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    margin-left: 5px;
+}
+/*  tableau */
+#moviesTable {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px; 
+    margin-top: 25px;
+}
+
+#moviesTable th {
+    background-color: transparent;
+    color: var(--marine-blue);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    padding: 15px;
+    border-bottom: 2px solid var(--marine-blue);
+}
+
+#moviesTable tbody tr {
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04); 
+    transition: all 0.3s ease;
+}
+
+/* effet servel dyal la ligne  */
+#moviesTable tbody tr:hover {
+    transform: translateY(-2px); 
+    background-color: #f8fbff;
+}
+
+#moviesTable td {
+    padding: 18px 15px;
+    border: none;
+    color: var(--text-dark);
+}
+
+/* dessing moderne dyal button action */
+.btn-action {
+    padding: 8px 16px;
+    border-radius: 30px; 
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+/* button suprimer */
+.btn-delete {
+    background-color: #fff1f0;
+    color: #e74c3c;
+    border-color: #ffa39e;
+}
+
+.btn-delete:hover {
+    background-color: #e74c3c;
+    color: white;
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.2);
+}
+
+/* lawn button dyal modif */
+.btn-edit {
+    background-color: #e6f7ff;
+    color: #1890ff;
+    border-color: #91d5ff;
+    margin-left: 10px;
+}
+
+.btn-edit:hover {
+    background-color: #1890ff;
+    color: white;
+    box-shadow: 0 4px 12px rgba(24, 144, 255, 0.2);
+}
+
+
+

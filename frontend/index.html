@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cinema - Administration</title>
+
+    <link rel="stylesheet" href="asset/style.css">
+</head>
+<body>
+
+    <nav class="sidebar" aria-label="Navigation principale">
+        <h2>🎥 My Cinema</h2>
+        <ul>
+            <li class="active" data-section="section-films">Films</li>
+            <li data-section="section-rooms">Salles</li>
+            <li data-section="section-screenings">Séances</li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <h1>Administration du Cinéma</h1>
+
+        <!-- ================= FILMS ================= -->
+        <section id="section-films">
+            <div class="card">
+                <h2>Films à l'affiche</h2>
+                <table id="moviesTable">
+                    <thead>
+                        <tr>
+                            <th>Titre</th>
+                            <th>Genre</th>
+                            <th>Année</th>
+                            <th>Durée</th>
+                            <th>Réalisateur</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <div class="pagination" id="moviesPagination"></div>
+            </div>
+
+            <div class="card">
+                <h2 id="movieFormTitle">Ajouter un film</h2>
+                <form id="movieForm" onsubmit="saveMovie(event)">
+                    <input type="hidden" id="movieId">
+                    <div class="form-group">
+                        <label for="title">Titre</label>
+                        <input type="text" id="title" placeholder="Titre du film" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="genre">Genre</label>
+                        <input type="text" id="genre" placeholder="Genre">
+                    </div>
+                    <div class="form-group">
+                        <label for="duration">Durée (min)</label>
+                        <input type="number" id="duration" min="1" placeholder="Durée en minutes" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="releaseYear">Année de sortie</label>
+                        <input type="number" id="releaseYear" min="1888" placeholder="Ex : 2024" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="director">Réalisateur</label>
+                        <input type="text" id="director" placeholder="Nom du réalisateur">
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" rows="3" placeholder="Synopsis du film"></textarea>
+                    </div>
+                    <button type="submit" class="btn-add">Enregistrer</button>
+                    <button type="button" class="btn-cancel" onclick="resetMovieForm()">Annuler</button>
+                </form>
+                <div id="movieMessage" class="message"></div>
+            </div>
+        </section>
+
+        <!-- ================= SALLES ================= -->
+        <section id="section-rooms" hidden>
+            <div class="card">
+                <h2>Salles du cinéma</h2>
+                <table id="roomsTable">
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Capacité</th>
+                            <th>Type</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2 id="roomFormTitle">Ajouter une salle</h2>
+                <form id="roomForm" onsubmit="saveRoom(event)">
+                    <input type="hidden" id="roomId">
+                    <div class="form-group">
+                        <label for="roomName">Nom / numéro</label>
+                        <input type="text" id="roomName" placeholder="Ex : Salle 1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="roomCapacity">Capacité</label>
+                        <input type="number" id="roomCapacity" min="1" placeholder="Nombre de places" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="roomType">Type de salle</label>
+                        <select id="roomType">
+                            <option value="Standard">Standard</option>
+                            <option value="3D">3D</option>
+                            <option value="IMAX">IMAX</option>
+                            <option value="Premium">Premium</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-add">Enregistrer</button>
+                    <button type="button" class="btn-cancel" onclick="resetRoomForm()">Annuler</button>
+                </form>
+                <div id="roomMessage" class="message"></div>
+            </div>
+        </section>
+
+        <!-- ================= SEANCES ================= -->
+        <section id="section-screenings" hidden>
+            <div class="card">
+                <h2>Planning des séances</h2>
+                <table id="screeningsTable">
+                    <thead>
+                        <tr>
+                            <th>Film</th>
+                            <th>Salle</th>
+                            <th>Début</th>
+                            <th>Fin (estimée)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2 id="screeningFormTitle">Planifier une séance</h2>
+                <form id="screeningForm" onsubmit="saveScreening(event)">
+                    <input type="hidden" id="screeningId">
+                    <div class="form-group">
+                        <label for="movieSelect">Film</label>
+                        <select id="movieSelect" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="roomSelect">Salle</label>
+                        <select id="roomSelect" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="startTime">Date et heure de début</label>
+                        <input type="datetime-local" id="startTime" required>
+                    </div>
+                    <button type="submit" class="btn-add">Enregistrer la séance</button>
+                    <button type="button" class="btn-cancel" onclick="resetScreeningForm()">Annuler</button>
+                </form>
+                <div id="screeningMessage" class="message"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="asset/script.js"></script>
+</body>
+</html>
