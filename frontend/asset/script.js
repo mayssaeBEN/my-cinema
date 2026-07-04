@@ -3,7 +3,7 @@
  * Consomme l'API PHP (backend/index.php) via fetch pour gérer
  * les films, les salles et les séances.
  */
-const API_URL = 'http://localhost:8000/backend/index.php/api';
+const API_URL = 'https://backend-production-81f96.up.railway.app/api';
 
 let moviesPage = 1;
 const MOVIES_PER_PAGE = 10;
